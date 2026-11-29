@@ -1,0 +1,44 @@
+{
+ "male_jumps_gt5": 5,
+ "male_jumps_gt10": 0,
+ "male_jump_p99": 3.4,
+ "male_rejected": 49,
+ "male_reinit": 0,
+ "male_predicted_only": 7,
+ "mated_frames": 1082,
+ "female_landmarks": 3,
+ "female_landmark_world_mm": [
+  [
+   671.3,
+   -229.1,
+   802.2
+  ],
+  [
+   666.7,
+   -315.1,
+   800.6
+  ],
+  [
+   653.6,
+   -138.1,
+   792.4
+  ]
+ ],
+ "female_landmark_hits": [
+  4227,
+  2541,
+  481
+ ],
+ "female_snaps": [
+  3,
+  2,
+  0
+ ],
+ "zscale": 0,
+ "zref": 100.0,
+ "cambias": 1,
+ "collision_frames": 0,
+ "collision_windows": [],
+ "cam_bias_mm_p50": 0.0,
+ "cam_bias_mm_p95": 0.0
+}

@@ -1,0 +1,70 @@
+{
+ "source": "joint_states/states.npz (100 Hz, one row per /joint_states message)",
+ "generated": "2026-11-29",
+ "frame": "world frame of the IK-scene MJCF (ffw_bg2_large_margin_no_gripper_joint.xml), at right_gripper_site",
+ "sign": "force applied ON the robot gripper by the environment, N",
+ "method": "static load-cell calibrated model (fit_contact_model.py, 698 presses): J^T F = -K*(I - (a*g(q)/K + c)), weighted LS (sigma=|K|*sd); SVD split, weakest direction (\u2248 shoulder->gripper line, 1\u03c3 80-125 N) dropped; F_obs = component in the 2 well-observed directions",
+ "columns": {
+  "stamp_ns": "robot-clock header stamp, epoch ns (matches joint_states)",
+  "t_s": "seconds from first joint_states message",
+  "F*_N": "observable force per tick",
+  "*_lp2hz": "zero-phase 2nd-order Butterworth 2 Hz (offline)",
+  "sigma_obs_N": "1\u03c3 noise of |F_obs| (hypot of the two strong-direction sigmas)",
+  "F_weak_dropped_N": "dropped component along the weak direction (not trustworthy, reference only)",
+  "sigma_weak_N": "its 1\u03c3",
+  "qd_norm_rad_s": "right arm joint speed norm"
+ },
+ "caveats": [
+  "no inertia / friction terms: moving segments carry dynamic error",
+  "noise floor ~13 N 1\u03c3; treat < ~40 N (3\u03c3) as not detected",
+  "148-151 s peak (~55-65 N) coincides with right J1 current build-up at standstill: may be controller windup, not gripper contact"
+ ],
+ "calibration": {
+  "K": [
+   6.4976955841895885,
+   4.226011905267423,
+   7.2312543855169995,
+   2.647840475052049,
+   4.387631518071264,
+   7.18630432251623,
+   17.289091108074285
+  ],
+  "sd": [
+   1.8444695843575538,
+   1.7156377181103177,
+   1.7072652505685013,
+   3.5133632437371745,
+   1.9171155116297258,
+   1.2532575187660238,
+   0.3841860854204564
+  ],
+  "a": [
+   1.0312774480058002,
+   0.7977198171462964,
+   1.149003602413064,
+   0.5017999553743755,
+   1.274857821477705,
+   3.067241088254555,
+   3.929074223101088
+  ],
+  "c": [
+   -0.9328607171231492,
+   0.28416003346880636,
+   -0.08889075416085111,
+   -0.5785631223015129,
+   -0.007740508941736214,
+   -0.2187705049688671,
+   0.015871979378808083
+  ],
+  "base_res_sd": [
+   1.6429623735155114,
+   0.8445411118540523,
+   0.8015726177411384,
+   1.118757609125707,
+   0.6224007924878843,
+   0.5633562647107039,
+   0.07120472785023951
+  ],
+  "n": 390
+ }
+}

@@ -1,0 +1,7 @@
+# On top of the smmt_pose_v4 inference env (smmt_pose_v4/env/install.sh). Versions used for the committed results:
+# python 3.10.22, torch 2.7.1+cu128, numpy 1.26.4, scipy 1.15.3, opencv 4.11.0, mujoco 3.17.0, triton 3.3.1, matplotlib 3.10.9
+mujoco==3.17.0
+scipy>=1.11
+matplotlib>=3.8
+triton==3.3.1   # GPU silhouette renderer (render_batch.py); comes with torch 2.7.1 on Linux
+# system: libzstd (depth decoding), ffmpeg (videos)

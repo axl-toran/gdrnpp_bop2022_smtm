@@ -1,0 +1,69 @@
+# SMMT connector 6DoF pose -- runtime settings (package smmt_pose_deploy_v4_fast = v4 + local v3 speed-ups).
+# Every value below is the one used for the published real-take numbers unless marked otherwise.
+# Paths are relative to the package root.
+
+objects:            # obj_id -> name, CAD model (mm, origin at the bounding-box centre)
+  1: {name: female, model: models/obj_000001.ply}
+  2: {name: male,   model: models/obj_000002.ply}
+
+device: cuda        # cuda | cpu (cpu works but GDRN is ~20x slower)
+
+camera:
+  # D405 RGB at 480x270 (the resolution every model was trained on). Pass the real K per frame if you have it;
+  # this is only the fallback.
+  width: 480
+  height: 270
+  K: [[248.264, 0.0, 240.084], [0.0, 248.379, 136.959], [0.0, 0.0, 1.0]]
+  # D405 depth reads ~1.5 % short on our unit (AprilTag rig vs depth, tag edge checked with calipers).
+  # depth_mm = raw_uint16 * depth_scale_mm * depth_gain.  WITHOUT this gain the depth stage makes results WORSE.
+  # Re-measure it for every new camera (README "Calibrating depth_gain").
+  depth_scale_mm: 0.1   # D405 default depth unit 0.1 mm / LSB; use the value from the camera / scene_camera.json
+  depth_gain: 1.01626
+
+detector:           # YOLOX-S sg2grip = robot-aware YOLOX-S fine-tuned on Isaac sg2grip (+ Blender, ds3_v1/v2, Oct real takes)
+  config: configs/yolox_s_smmt_sg2grip.yaml
+  weights: weights/yolox_s_smmt_sg2grip.pth
+  input_size: [512, 512]
+  conf_thr: 0.001          # YOLOX internal
+  nms_thr: 0.65
+  score_thr: 0.3           # keep boxes >= this (safe because the depth/RGB check below removes ghosts)
+  top_k_per_obj: 3         # candidates per class sent to GDRN + verification
+  fp16: false
+
+pose:               # GDRN (ConvNeXt-base, 64x64 xyz maps), v2 = v1 fine-tuned on Isaac sg2grip (+10 % Blender, 30 % ds3_v1)
+  config: configs/gdrn_resolved.py
+  weights: weights/gdrn_v2_sg2grip.pth
+  solver: ransac_pnp       # ransac_pnp (published numbers) | net (rotation/translation head; worse, do not use)
+  pnp_method: sqpnp        # v4: sqpnp = RANSAC with SQPnP | epnp = v3 behaviour (RANSAC with EPnP; male roll flips)
+  pnp_reproj_err_px: 3.0
+  pnp_iters: 30            # RANSAC rounds. v4 default 30 (sqpnp: same accuracy as 100, worst case ~1 ms/part). v3 used 100 with epnp
+  pnp_seed: 0              # fixed RANSAC seed per call -> same input gives the same pose (null = OpenCV global RNG)
+  fp16: false              # untested for accuracy -- measure before enabling
+
+depth_refine:       # smmt_14 "peak" mode (translation along the viewing ray only)
+  enabled: true
+  n_iter: 3
+  rerenders: 3             # 3 = published numbers; 1 = realtime config (2.2x faster refine, <=0.05 mm change)
+  min_frac: 0.15
+  min_px: 30
+  max_shift_mm: 25.0
+  render_device: cuda      # cuda | cpu -- bit-identical results, cuda is 3-6x faster
+  decimated_faces: 0       # 0 = full mesh; 2000 = realtime config (measured <=0.23 mm change, slightly better te)
+
+verify:             # smmt_25 depth + RGB consistency check (kills ghosts on the gripper / wall socket / white plastic)
+  enabled: true
+  behind_mm: 10.0
+  rules: {behind_max: 0.25, fit_min: 0.20, mask_min: 0.45, box_min: 0.45, valid_min: 0.30}
+  max_per_obj: 1           # keep the best accepted instance per object id (set higher for several identical parts)
+
+runtime:            # speed-ups (smmt_pose/fast.py, smmt_pose/render_fast.py); see README "Speed-ups (v2.1)"
+  accelerate: true         # CUDA graphs for YOLOX + GDRN, Triton depth renderer, leaner GDRN pre/post-processing.
+                           # Bit-identical poses to accelerate: false (153/153 test frames, tools/compare_fast.py)
+  fp16: false              # half precision for both networks: ~10 % faster; same accuracy on the test takes
+                           # (te 1.124 vs 1.142 mm), individual poses move ~0.04 mm / 0.2 deg (RANSAC sampling)
+  compile: false           # torch.compile on top: ~3 min warm-up per process, only ~1.4 ms more with fp16
+  trt_engine: ""           # TensorRT engine of the GDRN geometry net (tools/trt_build.py --fp16), e.g.
+                           # weights/gdrn_geo_fp16_RTX4060Ti_trt10.9.0.34.engine: GDRN 2x faster (1 part 5.3 -> 3.0 ms,
+                           # 7 parts 23 -> 11 ms); same accuracy, poses move ~0.02 mm / 0.07 deg. Only for the GPU type
+                           # and TensorRT version it was built with.
+  trt_path: ""             # folder with the tensorrt python package if it is not in the env (pip install --target)

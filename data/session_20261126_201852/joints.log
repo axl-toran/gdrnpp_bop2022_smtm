@@ -1,0 +1,7 @@
+[joints] 25 joints from /joint_states
+[joints] 58 Hz, 288 messages
+[joints] 100 Hz, 6293 messages
+[joints] 100 Hz, 11800 messages
+[joints] 100 Hz, 17805 messages
+[joints] 100 Hz, 23808 messages
+[joints] saved 29781 messages (99 Hz) -> <session>/joint_states

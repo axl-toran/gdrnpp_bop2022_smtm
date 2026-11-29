@@ -1,0 +1,48 @@
+--- a/ffw_bg2_smtm.before_calib.xml
++++ b/ffw_bg2_smtm.xml
+@@ -373,9 +373,12 @@
+                          folds into arm_r_link7's composite dynamics. -->
+                     <!-- smtm: slanted mount = old pose moved by the holder delta (exactly 45 deg about link7 y);
+                          2026-11-27 extender flipped (wide end on CBASE, narrow end to the D405): +(3.852, -0.016, 9.194) mm, no rotation -->
+-                    <body name="camera_r_link" pos="0.106251 -0.000017 -0.107109" quat="0.238971 -0.238915 0.665488 0.665536">
++                    <!-- 2026-11-27 calibrated to the real D405 colour camera (depth ICP + RGB silhouette fit on the flips bundle, user roll -1.75 deg;
++                         camera_r_final_v3.json): vs CAD mount t (0.68, -0.06, 0.75) mm, rotvec (-0.71, 0.84, 1.15) deg in the optical frame.
++                         CAD mount was pos="0.106251 -0.000017 -0.107109" quat="0.238971 -0.238915 0.665488 0.665536" -->
++                    <body name="camera_r_link" pos="0.106099 0.000044 -0.108111" quat="0.242067 -0.245514 0.671832 0.655567">
+                       <!-- render camera: looks along camera_r_link +x, image up = +z -->
+-                      <camera name="wrist_cam_r" xyaxes="0 -1 0 0 0 1" fovy="58"/>
++                      <camera name="wrist_cam_r" xyaxes="0 -1 0 0 0 1" fovy="62.886"/>  <!-- 640x480, mean f 392.52 = Isaac K_EFF (was 58) -->
+                       <inertial pos="-0.0076103 -0.0093836 -0.0000019" mass="0.060000" fullinertia="1.677717e-05 1.100143e-05 1.099244e-05 -1.661302e-08 -2.336561e-08 6.284367e-10"/>
+                     </body>
+ 
+@@ -384,8 +387,10 @@
+                          closed 9.51 deg = the two pads just touch. -->
+                     <body name="gripper_r_top_smtm">
+                       <inertial pos="0.0158580 0.0009924 -0.1374711" mass="0.022742" fullinertia="1.476820e-05 8.223344e-06 1.868886e-05 1.862533e-07 2.607190e-06 -6.287027e-08"/>
+-                      <joint name="gripper_r_joint1" class="gripper" pos="0.0060662 -0.0245411 -0.13275" axis="-0.003387 0.999994 -0.000015" range="-0.56898 0.16598"/>
+-                      <geom name="r_grip_top_visual" type="mesh" rgba="0.95 0.95 0.95 1" mesh="arm_r_gripper_top_smtm" contype="0" conaffinity="0"/>
++                      <joint name="gripper_r_joint1" class="gripper" pos="0.0060662 -0.0245411 -0.13275" axis="-0.003387 0.999994 -0.000015" range="-0.75000 0.16598"/>
++                      <!-- 2026-11-27 real-footage fit, same as Isaac FFW_SG2_SMTM_v3b.usd: top-jaw VISUAL mesh shifted -1.308 mm along the hinge
++                           axis (jaw_boot.json); collision boxes, joint and inertia unchanged, as in the USD -->
++                      <geom name="r_grip_top_visual" pos="0.0000044 -0.0013080 0.0000000" type="mesh" rgba="0.95 0.95 0.95 1" mesh="arm_r_gripper_top_smtm" contype="0" conaffinity="0"/>
+                       <!-- top-jaw collision shapes from smtm_collision.json (body frame = link7 frame at jaw angle 0) -->
+                       <geom group="3" name="r_grip_top_flat" type="box" size="0.01754 0.02599 0.00281" pos="0.03835 0.00011 -0.14716" quat="0.9598053 0 0.2806667 0" rgba="0.8 0.3 0.3 0.3" contype="64" conaffinity="303"/>
+                       <geom group="3" name="r_pad_top" type="box" size="0.00660 0.02020 0.00200" pos="0.04510 0.00000 -0.15520" quat="0.9598053 0 0.2806667 0" rgba="0.95 0.95 0.95 0.4" contype="64" conaffinity="303"/>
+@@ -407,6 +412,8 @@
+ 
+   <equality>
+     <!-- smtm: right gripper is a single hinge (gripper_r_joint1), no mimic joints -->
++    <!-- 2026-11-27 jaw range opened to -0.75 (real gripper opens past the CAD stop); real->model jaw map from RGB fit:
++         gripper_r_joint1(model) = 0.7858 * gripper_r_joint1(real) - 0.7602 -->
+ 
+     <!-- Left gripper: slave joints mimic gripper_l_joint1 with gearing = 1 -->
+     <joint joint1="gripper_l_joint2" joint2="gripper_l_joint1" polycoef="0 1 0 0 0"/>
+@@ -427,7 +434,7 @@
+     <position name="6RA_actuator_arm_r_joint6" joint="arm_r_joint6" class="robot" ctrlrange="-1.57 1.57"/>
+     <position name="7RA_actuator_arm_r_joint7" joint="arm_r_joint7" class="robot" ctrlrange="-1.046 1.046"/>
+ 
+-    <position name="1RG_actuator_gripper_r_joint1" joint="gripper_r_joint1" ctrlrange="-0.56898 0.16598" class="gripper"/>
++    <position name="1RG_actuator_gripper_r_joint1" joint="gripper_r_joint1" ctrlrange="-0.75000 0.16598" class="gripper"/>
+ 
+     <!--
+       Left arm joints:

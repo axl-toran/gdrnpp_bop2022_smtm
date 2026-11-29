@@ -1,0 +1,12 @@
+# large files: bash fetch_large_files.sh
+data/*/cam0_rgb
+data/*/cam0_depth
+smmt_pose_v4/weights/*.pth
+smmt_pose_v4/weights/*.engine
+smmt_pose_v4/weights/*.onnx
+smmt_v4_release_large_*.tar*
+# generated
+*.mp4
+results/*/v4_raw_rerun/
+__pycache__/
+*.pyc

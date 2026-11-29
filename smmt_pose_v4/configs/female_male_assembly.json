@@ -1,0 +1,32 @@
+{
+ "T_female_from_male_mated": [
+  [
+   1.0,
+   0.0,
+   0.0,
+   -0.01151805449665659
+  ],
+  [
+   0.0,
+   1.0,
+   0.0,
+   5.6025284910986635
+  ],
+  [
+   0.0,
+   0.0,
+   1.0,
+   4.545305287346652
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "units": "mm",
+ "meaning": "pose of the male model frame in the female model frame when the pair is fully mated (CAD, from the Isaac ds3 assembly). T_cam_male = T_cam_female @ T.",
+ "rig_084638_male_mount_offset_z_mm": 1.67,
+ "note": "take 08:46: the male sits 1.67 mm along its model z from the CAD mating depth on the AprilTag rig mount; published male numbers use GT @ T @ Tz(1.67)"
+}

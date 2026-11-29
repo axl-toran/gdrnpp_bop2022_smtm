@@ -1,0 +1,49 @@
+{
+ "topic": "/joint_states",
+ "type": "sensor_msgs/msg/JointState",
+ "names": [
+  "arm_l_joint1",
+  "arm_l_joint2",
+  "arm_l_joint3",
+  "arm_l_joint4",
+  "arm_l_joint5",
+  "arm_l_joint6",
+  "arm_l_joint7",
+  "arm_r_joint1",
+  "arm_r_joint2",
+  "arm_r_joint3",
+  "arm_r_joint4",
+  "arm_r_joint5",
+  "arm_r_joint6",
+  "arm_r_joint7",
+  "gripper_l_joint1",
+  "gripper_r_joint1",
+  "head_joint1",
+  "head_joint2",
+  "left_wheel_drive",
+  "left_wheel_steer",
+  "lift_joint",
+  "rear_wheel_drive",
+  "rear_wheel_steer",
+  "right_wheel_drive",
+  "right_wheel_steer"
+ ],
+ "count": 29781,
+ "row_layout": [
+  "stamp_ns:int64",
+  "recv_ns:int64",
+  "position:float64[25]",
+  "velocity:float64[25]",
+  "effort:float64[25]"
+ ],
+ "row_bytes": 616,
+ "stamp": "header.stamp (robot clock, ns since epoch)",
+ "recv": "PC wall clock when the message arrived",
+ "messages_with_other_joint_order": 0,
+ "recv_minus_stamp_ms": {
+  "median": 9.164673,
+  "p5": 1.4380569,
+  "p95": 23.839523699999994
+ },
+ "complete": true
+}

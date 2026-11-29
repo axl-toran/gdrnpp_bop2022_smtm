@@ -1,0 +1,38 @@
+{
+ "started": "2026-11-26T20:18:57.123682",
+ "seconds": 300.76880955696106,
+ "cams": [
+  0
+ ],
+ "base_port": 9000,
+ "clock": "all *_ns = epoch ns; capture times on the robot clock (chrony-synced to the PC)",
+ "rgb_note": "JPEG as sent; 480x272 for a 480x270 stream -> use the top rows",
+ "depth_note": "payload as sent; decode with stream_recorder.decode_depth(payload, w, h, codec); units * depth_scale_m = metres",
+ "streams": {
+  "cam0": {
+   "rgb_frames": 4503,
+   "depth_frames": 4500,
+   "depth_frames_lost": 4,
+   "rgb_without_capture_time": 0,
+   "depth_size": [
+    640,
+    480
+   ],
+   "depth_scale_m": 9.999999747378752e-05,
+   "rgb_latency_ms_median": 83.385708,
+   "depth_latency_ms_median": 80.272523,
+   "depth_minus_rgb_ms_median": -2.022456,
+   "depth_minus_rgb_ms_p95_abs": 2.0276823,
+   "rgb_hz": 15.006012515665516,
+   "joints_at_rgb": "cam0_joints_at_rgb.npz",
+   "rgb_frames_inside_joint_range": 4465,
+   "nearest_joint_msg_ms_median": 2.491071
+  }
+ },
+ "joints": {
+  "messages": 29781,
+  "joints": 25,
+  "hz": 99.95971837266065,
+  "latency_ms_median": 9.034785
+ }
+}
